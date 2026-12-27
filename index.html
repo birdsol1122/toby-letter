@@ -2,121 +2,79 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>그 녀석의 추천서</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&display=swap">
 <style>
-:root{--ink:#161412;--paper:#f5ecde;--shade:#e8dcc6;--red:#f0492a;--deep:#b52c0c;--blue:#8fa9bd;--ochre:#d9a14a}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--ink) url(img/desk.webp) center/cover;color:var(--ink);font-family:"Noto Serif KR",serif;overflow:hidden;word-break:keep-all;font-size:max(14px,1.12vw);line-height:1.6}
+:root{--ink:#141210;--paper:#f5ecde;--shade:#e6dac3;--red:#f0492a;--deep:#b52c0c;--blue:#a9c1d3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:"Noto Serif KR",serif;word-break:keep-all;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#stage{height:100vh;display:grid;grid-template-columns:23% 1fr 1.12fr;gap:1.8vw;padding:3.5vh 3vw 23vh}
-.sheet{background:var(--paper);position:relative;min-height:0;box-shadow:7px 8px 0 #0009}
-.doc{padding:2.6vh 1.6vw;overflow:auto}
-h2{font-weight:900;font-size:max(20px,1.9vw);line-height:1.25;margin:0 0 .5em;padding-bottom:.35em;border-bottom:5px solid var(--ink)}
-h3{font-weight:900;font-size:1.15em;margin:0 0 .3em}
-p{margin:0 0 .8em}
-.small{font-size:max(13px,.92em);line-height:1.6}
-.note{border-top:1px solid var(--ink);padding-top:.8em;margin-top:1em}
-/* 인물 */
-#who{overflow:hidden;background:#fff;transition:background .12s}
-#who div{position:absolute;inset:0;background-repeat:no-repeat;mix-blend-mode:multiply}
-#full{background-image:url(img/full.webp);background-size:contain;background-position:center;background-color:#f5eddf}
-#face{background-color:#f5eddf;background-size:auto 88%;background-position:45% 100%;opacity:0}
-#who.close{background:var(--red)}
-#who.close #full{opacity:0} #who.close #face{opacity:1}
-/* 버튼 */
-.btn{background:var(--ink);color:var(--paper);border:0;padding:.6em 1.1em;font-weight:900}
-.btn:hover{background:#3a342e}
-.btn.line{background:none;color:var(--ink);border:2px solid var(--ink)}
-.btn.line:hover{background:var(--shade)}
-.btn.red{background:var(--deep)}
-.btn:disabled{background:#857d70;color:var(--paper);cursor:not-allowed}
-.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
-.card{display:block;width:100%;text-align:left;background:none;border:2px solid var(--ink);padding:.8em 1em;margin:0 0 .8em}
-.card:hover{background:var(--shade)}
-/* 보고서와 조각 */
-.tabs{display:flex;gap:.3em;margin-bottom:1em}
-.tabs button{flex:1;background:none;border:0;border-bottom:3px solid #16141244;padding:.3em .1em;font-weight:600}
-.tabs button[aria-selected=true]{border-color:var(--ink);font-weight:900}
-.strip{display:inline-block;background:#fffaf0;border:2px solid var(--ink);padding:.35em .6em;margin:0 .4em .6em 0;cursor:grab;touch-action:none;user-select:none;line-height:1.4;text-align:left}
-.strip.used{opacity:.3}
-.strip i{color:var(--deep);font-style:normal;font-weight:900}
-#board{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(3,4.7em);border:2px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 calc(4.7em - 1px),#16141255 calc(4.7em - 1px) 4.7em);margin-bottom:.9em}
-#board .strip{margin:3px 0;padding:.15em .4em;overflow:hidden;font-size:max(12px,.88em);display:flex;align-items:center}
-#board .strip span{display:block}
-#board .strip.joined{box-shadow:inset 0 -.32em 0 var(--red)}
-.hint{outline:3px dashed var(--red);outline-offset:-3px}
-.ghost{position:fixed;z-index:9;pointer-events:none;margin:0!important;opacity:.93;transform:rotate(-2deg);box-shadow:6px 7px 0 #0007}
-.means{min-height:1.7em;font-weight:900;color:var(--deep);margin-bottom:.5em}
-.ask{background:var(--shade);padding:.6em .9em;margin-bottom:.8em}
-/* 가방 */
-.items{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
-.item{display:grid;grid-template-columns:5em 1fr;gap:.6em;align-items:center;border:2px solid var(--ink);padding:.4em;cursor:grab;touch-action:none;user-select:none;background:var(--paper);text-align:left}
-.item img{width:100%;pointer-events:none}
-.item.used{opacity:.3}
-#bag{--c:min(11.5vh,7vw);display:grid;grid-template:repeat(3,var(--c))/repeat(3,var(--c));border:5px solid var(--ink);width:max-content;background:linear-gradient(#16141233 1px,transparent 1px) 0 0/var(--c) var(--c),linear-gradient(90deg,#16141233 1px,transparent 1px) 0 0/var(--c) var(--c),var(--shade)}
-#bag .thing,.ghost.thing{background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:none;padding:0}
-#bag .thing{position:relative;min-width:0;min-height:0}
-.thing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.stats{display:flex;gap:1.2em;font-weight:900;font-size:1.25em;margin-bottom:.6em}
-/* 판정 */
-.pct{float:right;font-weight:900;font-size:1.25em}
-.dice{display:flex;gap:1em;align-items:center;margin:.4em 0 1em;flex-wrap:wrap}
-.die{width:4.6em;height:4.6em;background:var(--ink);border-radius:.7em;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:.65em;box-shadow:4px 4px 0 var(--ochre)}
-.die b{width:.8em;height:.8em;border-radius:50%;background:var(--paper);place-self:center;visibility:hidden}
-.die b.on{visibility:visible}
-.die.off{opacity:.3}
-.rolling .die{animation:tumble .18s linear infinite}
-@keyframes tumble{50%{transform:translateY(-10px) rotate(14deg)}}
-.total{font-weight:900;font-size:1.9em;line-height:1.1}
-.steps{display:flex;gap:.5em;margin-bottom:1em}
-.steps span{flex:1;height:.5em;border:2px solid var(--ink)}
-.steps span.done{background:var(--ink)} .steps span.now{background:var(--ochre)}
-.stamp{width:6em;height:6em;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.05em;line-height:1.2;transform:rotate(-14deg);mix-blend-mode:multiply;text-shadow:2px 1px 0 var(--blue);animation:thud .22s cubic-bezier(.2,1.4,.4,1)}
-@keyframes thud{from{transform:rotate(-4deg) scale(2.3);opacity:0}}
-/* 대사 */
-#talk{position:fixed;left:3vw;right:27vw;bottom:3vh;height:17vh;min-height:92px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);padding:1.8vh 1.8vw;overflow:auto}
-#talk strong{display:block;font-weight:900;color:var(--blue)}
-#talk p{margin:0;font-size:max(17px,1.5vw);line-height:1.5;font-weight:600}
-#oops{position:fixed;inset:0;background:var(--paper);display:grid;place-content:center;padding:10vw;font-size:20px;z-index:99}
-/* 휴대폰: 위에서 아래로 쌓고, 대사는 아래에 고정 */
-@media (max-width:900px),(max-height:500px){
-  html,body{height:auto} body{overflow:auto;font-size:15px;background-attachment:fixed}
-  #stage{height:auto;display:flex;flex-direction:column;gap:14px;padding:12px 12px 130px;max-width:640px;margin:0 auto}
-  .doc{padding:16px 14px;overflow:visible}
-  #who{height:30vh;min-height:190px;flex:none}
-  #face{background-size:auto 175%;background-position:42% 12%}
-  h2{font-size:22px}
-  body[data-phase=letter] #right{order:1} body[data-phase=letter] #mid{order:2}
-  body[data-phase=letter] #who,body[data-phase=pack] #who{height:22vh;min-height:150px}
-  #board .strip{font-size:12px;line-height:1.3;padding:2px 5px}
-  #board{grid-template-rows:repeat(3,68px);background:repeating-linear-gradient(var(--paper) 0 67px,#16141255 67px 68px)}
-  #mid .strip{padding:.55em .7em;touch-action:pan-y}
-  .item{touch-action:pan-y;grid-template-columns:3.6em 1fr;padding:.35em}
-  #bag{--c:min(24vw,110px)}
-  .btn{padding:.75em 1.1em}
-  #talk{left:0;right:0;bottom:0;height:auto;min-height:84px;max-height:32vh;border-width:3px 0 0;padding:10px 16px max(12px,env(safe-area-inset-bottom))}
-  #talk p{font-size:16.5px}
-}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;max-width:560px;margin:0 auto;position:relative}
+#art{position:relative;overflow:hidden;min-height:0}
+#art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:0;transition:opacity .45s}
+#art img.on{opacity:1}
+#box{background:var(--ink);border-top:4px solid var(--paper);min-height:36vh;padding:20px 24px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#text{flex:1;cursor:pointer}
+#who{font-weight:900;font-size:16px;margin:0 0 6px;color:var(--blue);min-height:1.5em}
+#line{margin:0;font-size:21px;line-height:1.7;font-weight:600}
+.n #line{font-weight:400;color:#ddd2c0}
+.d #line{color:var(--blue);font-weight:400;font-size:23px}
+.me #who{color:var(--paper)}
+#foot{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-top:8px}
+#foot button{background:none;border:0;padding:10px 0;font-size:15px;color:#b9ad9a;min-width:64px;text-align:left}
+#foot button:disabled{visibility:hidden}
+#next{color:var(--paper)!important;font-weight:900;font-size:17px!important;text-align:right!important}
+.choices{display:grid;gap:10px}
+.choices:not(:empty){margin-top:14px}
+.choices button{background:var(--paper);color:var(--ink);border:0;padding:14px 18px;font-size:18px;font-weight:600;line-height:1.45;text-align:left}
+.choices button:hover{background:#fff}
+/* 손으로 하는 장면 */
+#act{position:absolute;inset:0;background:#141210eb;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:20px;padding:20px;overflow:auto;z-index:3}
+#act.on{display:flex}
+.hint{font-size:19px;font-weight:600;margin:0;text-align:center}
+.doc{background:var(--paper);color:var(--ink);width:min(100%,400px);padding:26px 24px;box-shadow:8px 9px 0 #000;font-size:18px;line-height:1.7;position:relative}
+.doc h2{font-size:26px;line-height:1.35;font-weight:900;margin:0 0 14px;padding-bottom:8px;border-bottom:5px solid var(--ink)}
+.doc p{margin:0 0 12px;white-space:pre-line}
+.doc dl{display:grid;grid-template-columns:5.2em 1fr;gap:8px 0;margin:0 0 16px}
+.doc dt{font-weight:400}.doc dd{margin:0;font-weight:900}
+.doc small{font-size:15.5px;line-height:1.6;display:block;border-top:1px solid var(--ink);padding-top:10px}
+.hold{user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;border:0;cursor:pointer;position:relative;overflow:hidden}
+.back{background:var(--shade);width:min(100%,400px);height:330px;box-shadow:8px 9px 0 #000}
+.back::after,.seal::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:calc(var(--p,0)*100%);background:#f0492a66}
+.back i{position:absolute;inset:40px 34px;background:repeating-linear-gradient(transparent 0 30px,#1412101c 30px 32px)}
+.btn{background:var(--paper);color:var(--ink);border:0;padding:14px 26px;font-weight:900;font-size:18px}
+.btn.line{background:none;color:var(--paper);border:2px solid var(--paper)}
+.tag{position:relative;width:min(84vw,340px);aspect-ratio:1.7;background:var(--paper);clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%);display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:92px}
+.tag canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.opts{display:grid;gap:12px;width:min(100%,430px)}
+.opts button{background:var(--paper);color:var(--ink);border:0;padding:17px 18px;font-size:19px;line-height:1.5;text-align:left;font-weight:600;box-shadow:5px 6px 0 #000}
+.opts button:hover{background:#fff}
+s{text-decoration-color:var(--red);text-decoration-thickness:3px;font-weight:600}
+.seal{width:136px;height:136px;flex:none;border-radius:50%;background:var(--deep);color:var(--paper);font-weight:900;font-size:24px}
+.mark{position:absolute;right:16px;top:86px;width:92px;height:92px;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;font-weight:900;font-size:23px;transform:rotate(-13deg);mix-blend-mode:multiply;animation:thud .24s cubic-bezier(.2,1.4,.4,1)}
+@keyframes thud{from{transform:rotate(-3deg) scale(2.4);opacity:0}}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#log{position:absolute;inset:0;background:var(--ink);z-index:4;overflow:auto;padding:24px;display:none}
+#log.on{display:block}#log p{font-size:17px;line-height:1.7;margin:0 0 12px;white-space:pre-line}#log b{color:var(--blue);margin-right:.6em}
+#oops{position:fixed;inset:0;background:var(--paper);color:var(--ink);display:grid;place-content:center;padding:10vw;font-size:19px;z-index:9}
+@media (min-width:900px){#app{max-width:1180px;grid-template:minmax(0,1fr)/1fr 1fr}#box{border-top:0;border-left:4px solid var(--paper);justify-content:flex-end;padding:48px}#text{flex:none}#line{font-size:25px}.d #line{font-size:27px}}
+@media (max-height:500px) and (max-width:899px){#app{max-width:none;grid-template:minmax(0,1fr)/42% 1fr}#box{border-top:0;border-left:4px solid var(--paper);overflow:auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main id="stage">
-  <section class="sheet" id="who" aria-label="토비"><div id="full"></div><div id="face"></div></section>
-  <section class="sheet doc" id="mid"></section>
-  <section class="sheet doc" id="right"></section>
+<main id="app">
+  <div id="art" aria-hidden="true"></div>
+  <section id="box"><div id="text" aria-live="polite"><p id="who"></p><p id="line"></p></div><div id="choices" class="choices"></div>
+    <div id="foot"><button id="hist">지난 대사</button><button id="next">다음</button></div></section>
+  <section id="act"></section>
+  <section id="log"></section>
 </main>
-<section id="talk" aria-live="polite"><strong id="name"></strong><p id="say"></p></section>
-<script src="story.js"></script>
-<script>
-if(typeof STORY==='undefined'){document.body.insertAdjacentHTML('beforeend','<div id="oops">story.js를 읽지 못했어요. 마지막으로 고친 곳에 백틱(`)이나 쉼표가 빠지지 않았는지 봐 주세요.</div>')}
-</script>
-<script src="logic.js"></script>
-<script src="game.js"></script>
+<script src="story.js?v=12272311"></script>
+<script>if(typeof STORY==='undefined')document.body.insertAdjacentHTML('beforeend','<div id="oops">story.js를 읽지 못했어요. 마지막으로 고친 곳에 백틱(`)이나 쉼표가 빠지지 않았는지 봐 주세요.</div>')</script>
+<script src="game.js?v=12272311"></script>
 </body>
 </html>
