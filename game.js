@@ -1,6 +1,6 @@
 // 화면과 조작. 글은 전부 story.js에 있다.
 (() => {
-  const S = STORY, $ = q => document.querySelector(q), act = $('#act'), IMGS = ['desk', 'chin', 'yard', 'back', 'paper', 'fluster'];
+  const S = STORY, $ = q => document.querySelector(q), act = $('#act'), IMGS = ['desk', 'chin', 'window', 'yard', 'back', 'paper', 'fluster'];
   let queue, log, st, waiting, lastTap = 0;
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 
