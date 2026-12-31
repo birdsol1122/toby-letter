@@ -31,6 +31,12 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .choices:not(:empty){margin-top:14px}
 .choices button{background:var(--paper);color:var(--ink);border:0;padding:14px 18px;font-size:18px;font-weight:600;line-height:1.45;text-align:left}
 .choices button:hover{background:#fff}
+/* 추천서 */
+.letter .sign{text-align:right;font-weight:900;margin-top:4px}
+.letter p{margin:0 0 8px}
+.ln{position:relative;font-weight:600}
+.ln.new{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:linear-gradient(#f0492a,#f0492a) 0 50%/calc(var(--w,0)*100%) 3px no-repeat,#e6dac3;margin:0 -10px 8px;padding:10px}
+.after{margin:0;font-size:17px;line-height:1.6;text-align:center;max-width:400px}
 /* 손으로 하는 장면 */
 #act{position:absolute;inset:0;background:#141210eb;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:20px;padding:20px;overflow:auto;z-index:3}
 #act.on{display:flex}
@@ -62,6 +68,7 @@ s{text-decoration-color:var(--red);text-decoration-thickness:3px;font-weight:600
 #oops{position:fixed;inset:0;background:var(--paper);color:var(--ink);display:grid;place-content:center;padding:10vw;font-size:19px;z-index:9}
 @media (min-width:900px){#app{max-width:1180px;grid-template:minmax(0,1fr)/1fr 1fr}#box{border-top:0;border-left:4px solid var(--paper);justify-content:flex-end;padding:48px}#text{flex:none}#line{font-size:25px}.d #line{font-size:27px}}
 @media (max-height:500px) and (max-width:899px){#app{max-width:none;grid-template:minmax(0,1fr)/42% 1fr}#box{border-top:0;border-left:4px solid var(--paper);overflow:auto}}
+@media (max-height:700px){.letter{padding:16px 18px;font-size:16px;line-height:1.5}.letter h2{font-size:20px;margin-bottom:8px;padding-bottom:4px;border-bottom-width:3px}.letter~.opts{gap:8px}.letter~.opts button{padding:11px 14px;font-size:16.5px}#act:has(.letter){gap:12px;padding:14px}.letter~.after{font-size:15.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -73,8 +80,8 @@ s{text-decoration-color:var(--red);text-decoration-thickness:3px;font-weight:600
   <section id="act"></section>
   <section id="log"></section>
 </main>
-<script src="story.js?v=12272334"></script>
+<script src="story.js?v=12312342"></script>
 <script>if(typeof STORY==='undefined')document.body.insertAdjacentHTML('beforeend','<div id="oops">story.js를 읽지 못했어요. 마지막으로 고친 곳에 백틱(`)이나 쉼표가 빠지지 않았는지 봐 주세요.</div>')</script>
-<script src="game.js?v=12272334"></script>
+<script src="game.js?v=12312342"></script>
 </body>
 </html>
